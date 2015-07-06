@@ -1,3 +1,3 @@
 Welcome to the dfwebfwdoc wiki!
 
-![TEST][img/test.jpg]
+![TEST](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/test.jpg)
