@@ -14,3 +14,6 @@ DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/
 
 ##テーブル追加作業イメージ##
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/ppt/test1.jpg)
+##Heroku Sampleシステム##
+HerokuにJAVAとGOのサンプルシステムを構築してありますので、見て下さい。  
+[Herokuサンプルシステムの使い方](https://github.com/mikeshimura/dfwebfwdoc/wiki/Heroku)
