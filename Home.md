@@ -1,14 +1,15 @@
 #MikeshimuraのDBFlute Web Framework#
 
-DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/)をベースに、データベースのテーブルを作成するだけで標準的な機能の画面（FrontendとBakcend共）をほぼ自動生成する業務用Frameworkです。  
+DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/)をベースに、データベースのテーブルを作成するだけで標準的な機能の画面（FrontendとBakcend共）を数分から数十分で、ほぼ自動生成する業務用Frameworkです。  
 ##特長##
 - メニュー画面でログイン後、ボタン等で指定した画面がブラウザの新しいタブで開きます。
 - この為業務では複数画面を同時に参照しながら作業する場合が多いのですが、これが可能です。
 - メニュー画面でログオフすると、開いた子画面は自動的に閉じられます。
 - 勿論途中で不要になった画面はブラウザのタブを閉じる事が出来ます。
 - 自動生成されたFrontendとBackendは、若干の追加修正で通常の機能は果たせます。（普通僅か数分から数十分の作業）
-- Backendは、JAVAとGOが使えます。
-- データベースは、JAVAではPostgres,MYSQL,SQLSERVER,Oracle等ほぼ主要なものを網羅しています。　GO版はまだベータなので、今の所Postgres,MYSQL,SQLSERVERをサポートしています。
+- Frongendは、JAVA版とGO版で共通です。
+- Backendは、JAVAとGOの両方が有ります。
+- データベースは、JAVA版ではPostgres, MySQL, SqlServer, Oracle等ほぼ主要なものを網羅しています。　GO版はまだベータなので、今の所Postgres, MySQL, SqlServerをサポートしています。
 - JAVA版はJetty Embedded　を想定していますが、他のTOMCAT等のWEBサーバーでも使用可能です。
 - GO版は GINを想定していますが、他のWEBサーバーでも使用可能です。
 
@@ -17,3 +18,6 @@ DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/
 ##Heroku Sampleシステム##
 HerokuにJAVAとGOのサンプルシステムを構築してありますので、見て下さい。  
 [Herokuサンプルシステムの使い方](https://github.com/mikeshimura/dfwebfwdoc/wiki/Heroku)
+##Eclipse環境の設定##
+##Frontendプログラムの説明##
+##Backendプログラムの説明##
