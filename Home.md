@@ -1,3 +1,16 @@
-Welcome to the dfwebfwdoc wiki!
+#MikeshimuraのDBFlute Web Framework#
 
-![TEST](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/test.jpg)
+DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/)をベースに、データベースのテーブルを作成するだけで標準的な機能の画面（FrontendとBakcend共）をほぼ自動生成する業務用Frameworkです。  
+##特長##
+- メニュー画面でログイン後、ボタン等で指定した画面がブラウザの新しいタブで開きます。
+- この為業務では複数画面を同時に参照しながら作業する場合が多いのですが、これが可能です。
+- メニュー画面でログオフすると、開いた子画面は自動的に閉じられます。
+- 勿論途中で不要になった画面はブラウザのタブを閉じる事が出来ます。
+- 自動生成されたFrontendとBackendは、若干の追加修正で通常の機能は果たせます。（普通僅か数分から数十分の作業）
+- Backendは、JAVAとGOが使えます。
+- データベースは、JAVAではPostgres,MYSQL,SQLSERVER,Oracle等ほぼ主要なものを網羅しています。　GO版はまだベータなので、今の所Postgres,MYSQL,SQLSERVERをサポートしています。
+- JAVA版はJetty Embedded　を想定していますが、他のTOMCAT等のWEBサーバーでも使用可能です。
+- GO版は GINを想定していますが、他のWEBサーバーでも使用可能です。
+
+##テーブル追加作業イメージ##
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/ppt/test1.jpg)
