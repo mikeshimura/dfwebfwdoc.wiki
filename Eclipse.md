@@ -55,7 +55,7 @@ GOの下位メニューのToolsを開きます。
 Download gocodeをクリックして、最新のgocodeのソースを取得します。　　
 GOPATHのbin Directoryにgocode.exeがコンパイルして生成されるので、それをgocodeに設定します。
 ##Node.js jsx および CoffeeScript Compilerのダウンロード##
-nodeds.orgのhttps://nodejs.org/download/から　Windows Installer (.msi)をDownloadしInstallします。
+nodeds.orgのhttps://nodejs.org/download/ から　Windows Installer (.msi)をDownloadしInstallします。
 
 
 Node.js と npm のインストール方法(Windows編)  
@@ -78,7 +78,7 @@ Eclipseを開いて、「File」メニュー、「Import」「Existing Projects 
 Importした、dbfexample Projectを右クリックし、「Maven」「Update Project」でPOMファイルから依存Jarを読み込む。  
 
 
-DBFluteのサイト　http://dbflute.seasar.org/ja/environment/newest.html#java8newest　から最新の JAVA８のDBFluteエンジンをProjectのmydbfluteフォルダにDownloadし、mydbfluteの　dbflute-1.1.xxxx フォルダに解凍する。
+DBFluteのサイト　http://dbflute.seasar.org/ja/environment/newest.html#java8newest から最新の JAVA８のDBFluteエンジンをProjectのmydbfluteフォルダにDownloadし、mydbfluteの　dbflute-1.1.xxxx フォルダに解凍する。
 
 
 dbflute_postgresqlフォルダの _project.batファイルをエディタでひらき、  
@@ -110,13 +110,13 @@ PORT=8080 (必ずしも8080でなく任意の値で良い)
 DATABASE_URL=postgres://USERID:PASSWORD@localhost:5432/DATABASE名　（USERID、PASSWORD、DATABASE名は、Postgresql設定値）
 ##Postgresql データベースの作成##
 PostgresqlがInstallしていなければ、  
-http://www.enterprisedb.com/downloads/postgres-postgresql-downloads　からDownloadしインストールして下さい。
+http://www.enterprisedb.com/downloads/postgres-postgresql-downloads からDownloadしインストールして下さい。
 
 
 pgAdminIIIを開いて、データベースを作成して下さい。  
 
 
-https://s3.amazonaws.com/herokudb/godbfexam.dump　をDownloadします。  
+https://s3.amazonaws.com/herokudb/godbfexam.dump をDownloadします。  
 
 
 コマンドプロンプトを開いて、Downloadした場所で　pg_restore -Fc --no-acl --no-owner -h localhost -U ユーザー名 -d データベース名 godbfexam.dump　を実行すると、データベースが復元出来ます。
