@@ -37,24 +37,24 @@ Node.js と npm のインストール方法(Windows編)　https://sites.google.c
 npm install -g jsx　でjsxコンパイラをインストールします。　　
 npm install -g coffee-script　でCoffeeScriptコンパイラをインストールします。
 ##java-dbflute-exampleの取得##
-SourceTreeを開いて、新規・クローンを作成するをクリックする。
+SourceTreeを開いて、新規・クローンを作成するをクリックする。  
 元のパス/URL に　git@github.com:mikeshimura/java-dbflute-example.git　　
-保存先のパス　に 適切なパスを入力し、クローンを押す。
+保存先のパス　に 適切なパスを入力し、クローンを押す。  
 Eclipseを開いて、「File」メニュー、「Import」「Existing Projects into Workspace」で、先程の保存先フォルダを指定して、ProjectをImportする。  
-Importした、dbfexample Projectを右クリックし、「Maven」「Update Project」でPOMファイルから依存Jarを読み込む。
-DBFluteのサイト　http://dbflute.seasar.org/ja/environment/newest.html#java8newest　から最新の JAVA８のDBFluteエンジンをProjectのmydbfluteフォルダにDownloadし、mydbfluteの　dbflute-1.1.xxxx フォルダに解凍する。
-dbflute_postgresqlフォルダの _project.batファイルをエディタでひらき、set DBFLUTE_HOME=..\mydbflute\dbflute-1.1.xxxx の所を先程解凍したフォルダに変更する。
+Importした、dbfexample Projectを右クリックし、「Maven」「Update Project」でPOMファイルから依存Jarを読み込む。  
+DBFluteのサイト　http://dbflute.seasar.org/ja/environment/newest.html#java8newest　から最新の JAVA８のDBFluteエンジンをProjectのmydbfluteフォルダにDownloadし、mydbfluteの　dbflute-1.1.xxxx フォルダに解凍する。  
+dbflute_postgresqlフォルダの _project.batファイルをエディタでひらき、set DBFLUTE_HOME=..\mydbflute\dbflute-1.1.xxxx の所を先程解凍したフォルダに変更する。  
 なお実行時に下記をDebug/Run Configurations の Envoironment タブに設定する必要があります。  
 PORT=8080 (必ずしも8080でなく任意の値で良い)
 DATABASE_URL=postgres://USERID:PASSWORD@localhost:5432/DATABASE名　（USERID、PASSWORD、DATABASE名は、Postgresql設定値）
 ##go-dbflute-exampleの取得##
-EclipseのGO Perspectiveを開き、New go-projectで適切な名前でProjectを作成する。
-projectのsrc フォルダに、godbexam フォルダを作成する。
-SourceTreeを開いて、新規・クローンを作成するをクリックする。
-元のパス/URL に　git@github.com:mikeshimura/go-dbflute-example.git　　
-保存先のパス　に godbexam フォルダのフルパスを入力し、クローンを押す。
-godbexam フォルダのGodeps/_workspace/srcの内容を Project　のSrcフォルダにコピーする。（依存ソースの復元）
-実行時には下記をDebug/Run Configurations の Envoironment タブに設定する必要があります。  
+EclipseのGO Perspectiveを開き、New go-projectで適切な名前でProjectを作成する。  
+projectのsrc フォルダに、godbexam フォルダを作成する。  
+SourceTreeを開いて、新規・クローンを作成するをクリックする。  
+元のパス/URL に　git@github.com:mikeshimura/go-dbflute-example.git  
+保存先のパス　に godbexam フォルダのフルパスを入力し、クローンを押す。  
+godbexam フォルダのGodeps/_workspace/srcの内容を Project　のSrcフォルダにコピーする。（依存ソースの復元）  
+実行時には下記をDebug/Run Configurations の Envoironment タブに設定する必要があります。    
 PORT=8080 (必ずしも8080でなく任意の値で良い)
 DATABASE_URL=postgres://USERID:PASSWORD@localhost:5432/DATABASE名　（USERID、PASSWORD、DATABASE名は、Postgresql設定値）
 ##Postgresql データベースの作成##
