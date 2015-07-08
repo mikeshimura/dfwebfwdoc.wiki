@@ -12,10 +12,10 @@ eclipse.exeをクリックすれば起動します。
 ##Eclipse Pluginダウンロード##
 CoffeeScript,JavascriptのEditorとして使用するため、  
 Aptana Studio 3　http://download.aptana.com/studio3/plugin/install  
-を追加します。
+を追加します。  
 「Help」メニューの「Install New Software」をクリックし、work withに上記URLを入力し、Enterキーを押します。　
 
-　
+
 最初Pendingと表示されますが、少し待つと表示されますので、Selectし、Nextを押します。その後は指示に従います。
 
 
@@ -31,7 +31,7 @@ GOを https://golang.org/dl/　からダウンロードしてインストール�
 
 
 環境変数 GOPATHは、GO ProjectのRootになりますので、設定します。なおgoclipseの設定でOverride出来ます。
-またコマンド Promptを開いて、一時的に変更する事もできます。
+またコマンド Promptを開いて、一時的に変更する事もできます。  
 GOPATHは、go get godep等のコマンドを使用する場合の基点になりますので、注意が必要です。
 
 
@@ -42,7 +42,9 @@ gcc,gdbのInstall方法が書いてあります。またテストの実行方法
 それでは、goclipseの設定を行います。
 
 
-Eclipseを開いて、メニューの「Windows」「Preferences」で左のツリーからGoをSelectします。  
+Eclipseを開いて、メニューの「Windows」「Preferences」で左のツリーからGoをSelectします。
+
+
 GOROOTにGOのInstall先を設定します。
 
 
@@ -59,14 +61,14 @@ nodeds.orgのhttps://nodejs.org/download/から　Windows Installer (.msi)をDow
 Node.js と npm のインストール方法(Windows編)  
 https://sites.google.com/site/nodejyuku/how_to_install_for_windows　を参考にnpmをインストールして下さい。
 
-　　
+
 npm install -g jsx　でjsxコンパイラをインストールします。　　
 npm install -g coffee-script　でCoffeeScriptコンパイラをインストールします。
 ##java-dbflute-exampleの取得##
 SourceTreeを開いて、新規・クローンを作成するをクリックする。
 
 
-元のパス/URL に　git@github.com:mikeshimura/java-dbflute-example.git　　
+元のパス/URL に　git@github.com:mikeshimura/java-dbflute-example.git  
 保存先のパス　に 適切なパスを入力し、クローンを押す。  
 
 
@@ -79,7 +81,8 @@ Importした、dbfexample Projectを右クリックし、「Maven」「Update Pr
 DBFluteのサイト　http://dbflute.seasar.org/ja/environment/newest.html#java8newest　から最新の JAVA８のDBFluteエンジンをProjectのmydbfluteフォルダにDownloadし、mydbfluteの　dbflute-1.1.xxxx フォルダに解凍する。
 
 
-dbflute_postgresqlフォルダの _project.batファイルをエディタでひらき、set DBFLUTE_HOME=..\mydbflute\dbflute-1.1.xxxx の所を先程解凍したフォルダに変更する。
+dbflute_postgresqlフォルダの _project.batファイルをエディタでひらき、  
+set DBFLUTE_HOME=..\mydbflute\dbflute-1.1.xxxx の所を先程解凍したフォルダに変更する。
 
 
 なお実行時に下記をDebug/Run Configurations の Envoironment タブに設定する必要があります。  
