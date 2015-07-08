@@ -14,7 +14,7 @@ DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/
 - GO版は GINを想定していますが、他のWEBサーバーでも使用可能です。
 
 ##テーブル追加作業イメージ##
-
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/ppt/test1.jpg)
 
 ##Heroku Sampleシステム##
 HerokuにJAVAとGOのサンプルシステムを構築してありますので、見て下さい。  
@@ -22,5 +22,6 @@ HerokuにJAVAとGOのサンプルシステムを構築してありますので�
 ##Eclipse環境の設定##
 [Eclipse設定方法](https://github.com/mikeshimura/dfwebfwdoc/wiki/Eclipse)
 ##Heroku SampleシステムのクローンとEclipseでの表示##
+[サンプルシステムのDownlodと設定](https://github.com/mikeshimura/dfwebfwdoc/wiki/Sample)
 ##Frontendプログラムの説明##
 ##Backendプログラムの説明##
