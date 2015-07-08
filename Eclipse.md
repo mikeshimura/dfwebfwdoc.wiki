@@ -85,6 +85,9 @@ dbflute_postgresqlフォルダの _project.batファイルをエディタでひ�
 set DBFLUTE_HOME=..\mydbflute\dbflute-1.1.xxxx の所を先程解凍したフォルダに変更する。
 
 
+dbflute_postgresqlフォルダのdfpropフォルダ にある databaseInfoMap.dfpropをPostgresql設定値に書き換える。
+
+
 なお実行時に下記をDebug/Run Configurations の Envoironment タブに設定する必要があります。  
 PORT=8080 (必ずしも8080でなく任意の値で良い)
 DATABASE_URL=postgres://USERID:PASSWORD@localhost:5432/DATABASE名　（USERID、PASSWORD、DATABASE名は、Postgresql設定値）
@@ -104,6 +107,15 @@ SourceTreeを開いて、新規・クローンを作成するをクリックす�
 
 godbexam フォルダのGodeps/_workspace/srcの内容を Project　のSrcフォルダにコピーする。（依存ソースの復元）  
 
+godbexam フォルダのdbflute_godbfexam.zip をProjectのRootに解凍する。(dbflute_godbfexamフォルダが作成される)
+
+Go-DBFluteのサイト　https://github.com/mikeshimura/dbflute/wiki/Download から最新の Go DBFluteエンジンをProjectのmydbfluteフォルダにDownloadし、mydbfluteの　dbflute-go.xxxx フォルダに解凍する。
+
+
+dbflute_godbfexamフォルダの _project.batファイルをエディタでひらき、  
+set DBFLUTE_HOME=..\mydbflute\dbflute-go.xxxx の所を先程解凍したフォルダに変更する。
+
+dbflute_godbfexamフォルダのdfpropフォルダ にある databaseInfoMap.dfpropをPostgresql設定値に書き換える。
 
 実行時には下記をDebug/Run Configurations の Envoironment タブに設定する必要があります。
 PORT=8080 (必ずしも8080でなく任意の値で良い)
