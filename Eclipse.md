@@ -19,12 +19,12 @@ Aptana Studio 3　http://download.aptana.com/studio3/plugin/install
 最初Pendingと表示されますが、少し待つと表示されますので、Selectし、Nextを押します。その後は指示に従います。
 
 
-DBFluteのPlugin 「Emecha」http://eclipse.seasar.org/updates/3.3　もインストールしておくと便利です。
+DBFluteのPlugin 「Emecha」http://eclipse.seasar.org/updates/3.3 もインストールしておくと便利です。
 
 
 GOを使用する場合は、「goclipse」 http://www.eclipse.org/downloads/ をインストールします。
 ##GO使用時の設定方法##
-GOを https://golang.org/dl/　からダウンロードしてインストールします。go1.4.2.windows-amd64.msi　など。
+GOを https://golang.org/dl/ からダウンロードしてインストールします。go1.4.2.windows-amd64.msi など。
 
 
 環境変数 GOROOTにGOのInstall先を設定します。
@@ -59,7 +59,7 @@ nodeds.orgのhttps://nodejs.org/download/ から　Windows Installer (.msi)をDo
 
 
 Node.js と npm のインストール方法(Windows編)  
-https://sites.google.com/site/nodejyuku/how_to_install_for_windows　を参考にnpmをインストールして下さい。
+https://sites.google.com/site/nodejyuku/how_to_install_for_windows を参考にnpmをインストールして下さい。
 
 
 npm install -g jsx　でjsxコンパイラをインストールします。　　
