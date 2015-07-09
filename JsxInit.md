@@ -207,3 +207,12 @@ bgcolorを選択行かそれ以外　および　偶数行か奇数行で予め�
     );
 
 rows変数に入れられた、描画結果を反映する。
+
+##一覧テーブルのHeader部分とBody部分の左右スクロール同期の為の設定##
+行314-316
+
+    componentDidMount: function() {
+      $w.customer_onscroll();
+    }
+
+componentDidMountは、DOMが生成されると呼ばれる。  

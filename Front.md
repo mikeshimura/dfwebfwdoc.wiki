@@ -33,13 +33,13 @@ RCD Store: テーブルの検索、更新、新規挿入、削除の処理。　
 
 [customerjsx.js](https://gist.github.com/mikeshimura/190be3a5fc8b453034c2) Reactのコンポーネントの作成すなわち画面作成とState、Propの管理
 
-[customer.coffee](https://github.com/mikeshimura/go-dbflute-example/blob/master/static/js/customer.coffee) Fluxxerコンポーネントの定義（Store）とViewからのAction（OnClick,OnChageイベント等）に基づく処理、その画面固有のdispatch処理等。
+[customer.coffee](https://gist.github.com/mikeshimura/7d1fea18d7cd18adcc35) Fluxxerコンポーネントの定義（Store）とViewからのAction（OnClick,OnChageイベント等）に基づく処理、その画面固有のdispatch処理等。
 
-[_cjsx.js](https://github.com/mikeshimura/go-dbflute-example/blob/master/static/jsx/_cjsx.js) 共通画面コンポーネント
+[_cjsx.js](https://gist.github.com/mikeshimura/edf214e4d33b4d27c440) 共通画面コンポーネント
 
-[$c.coffee](https://github.com/mikeshimura/go-dbflute-example/blob/master/static/js/%24c.coffee) COMMON Store, RCD Store処理。共用Function等。
+[$c.coffee](https://gist.github.com/mikeshimura/64f327377b14b8c093cb) COMMON Store, RCD Store処理。共用Function等。
 
-[$v.coffee](https://github.com/mikeshimura/go-dbflute-example/blob/master/static/js/%24v.coffee) 画面のValidation用 Function。（[Really Simple Validation](http://www.benjaminkeen.com/open-source-projects/smaller-projects/really-simple-validation-js/really-simple-validation-standalone-version/)を一部変更して使用）
+[$v.coffee](https://gist.github.com/mikeshimura/132bcc1e481ba6a058af) 画面のValidation用 Function。（[Really Simple Validation](http://www.benjaminkeen.com/open-source-projects/smaller-projects/really-simple-validation-js/really-simple-validation-standalone-version/)を一部変更して使用）
 
 ##customerjsx.jsの初期化処理##
 [customerjsx.jsの初期化処理の概要](https://github.com/mikeshimura/dfwebfwdoc/wiki/JsxInit)
