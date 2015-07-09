@@ -31,7 +31,7 @@ RCD Store: テーブルの検索、更新、新規挿入、削除の処理。　
 ##構成File##
 各画面は下記５つのFile（除くライブラリ）から出来ています。（Customer画面の例）リンクしてありますので、クリックして見て下さい。
 
-[customerjsx.js](https://github.com/mikeshimura/go-dbflute-example/blob/master/static/jsx/customerinjsx.js) Reactのコンポーネントの作成すなわち画面作成とState、Propの管理
+[customerjsx.js](https://gist.github.com/mikeshimura/190be3a5fc8b453034c2) Reactのコンポーネントの作成すなわち画面作成とState、Propの管理
 
 [customer.coffee](https://github.com/mikeshimura/go-dbflute-example/blob/master/static/js/customer.coffee) Fluxxerコンポーネントの定義（Store）とViewからのAction（OnClick,OnChageイベント等）に基づく処理、その画面固有のdispatch処理等。
 
