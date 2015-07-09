@@ -43,11 +43,23 @@ HerokuにJAVAとGOのサンプルシステムを構築してありますので�
 ##Heroku SampleシステムのクローンとEclipseでの表示##
 [サンプルシステムのDownlodと設定](https://github.com/mikeshimura/dfwebfwdoc/wiki/Sample)
 ##Frontendプログラムの説明##
-Frontendは、React.JS、React-Bootstrap、Fluxxor, CoffeeScriptを使用しており、JAVA版・GO版のBackendに対して共通です。
+Frontendは、[React](http://facebook.github.io/react/)、[React-Bootstrap](http://react-bootstrap.github.io/components.html)、[Fluxxor](http://fluxxor.com/), [CoffeeScript](http://coffeescript.org/)を使用しており、JAVA版・GO版のBackendに対して共通です。
+
+
 [Frontendの説明](https://github.com/mikeshimura/dfwebfwdoc/wiki/Front)
 ##Backendプログラムの説明##
 Backendは、JAVA版とGO版の２種類ありますが、機能は同じになる様にしています。
+
+
 [Java版の説明](https://github.com/mikeshimura/dfwebfwdoc/wiki/Java)
+
+
+Java版は、[DBFlute](http://dbflute.seasar.org/), [Guice](https://github.com/google/guice), [Resteasy](http://resteasy.jboss.org/)を使用しています。
+
+
 [Go版の説明](https://github.com/mikeshimura/dfwebfwdoc/wiki/Go)
+
+
+Go版は、[Go-DBFlute](https://github.com/mikeshimura/dbflute), [GIN](https://github.com/gin-gonic/gin)を使用しています。
 ##Frontendプログラムの自動生成##
 ##Backendプログラムの自動生成##
