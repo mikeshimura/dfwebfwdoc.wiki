@@ -22,6 +22,7 @@ primary キーは、id（自動生成） で、cus_cdは、Uniqueという制約
 ```
 
 ここで、htmlにImportする　JavaScript/cssを指定する。  
+画面毎に、基本的に　"/js/customer.js"、"/js/customerjsx.js"の２つのファイルのみ書き換えれば良い。  
 ScreenSecurityUtil#generateAuthorizedScreen をカスタマイズする事により、例えばユーザーRole毎にアクセス可能な画面を制御出来る。（例えば データベースのsystem_tableで条件を制御出来る）  
 
 この結果作成される、html は、下記の様に Body自体はほとんど無い。
@@ -59,9 +60,6 @@ $c.login.name = 'Administrator';
 </body>
 </html>
 ```
-
-画面毎に、基本的に　"/js/customer.js"、"/js/customerjsx.js"の２つのファイルのみ書き換えれば良い。  
-
 ##検索ボタンが押された時##
 /ajax/customer にPOSTでJsonが送られる。（[API](https://github.com/mikeshimura/dfwebfwdoc/wiki/API)参照)
 
@@ -90,7 +88,7 @@ CustomerServiceは、自動生成されたものを若干修正・追加して�
 loginService、customerBhvはインスタンスがGuiceからDIされています。
 
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 41-68
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 41-64
 ```Java
 	public HashMap execute(HashMap params, HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
@@ -100,10 +98,6 @@ loginService、customerBhvはインスタンスがGuiceからDIされていま�
 		}
 		Login emp = loginService.getLoginFromSession(session);
 		loginService.checkLogin(session, params);
-		ArrayList transactions = (ArrayList) params.get("transactions");
-		if (transactions != null) {
-			return transaction(transactions, request, session, emp, params);
-		}
  
 		String op = (String) params.get("operationType");
 		if (op.equals("fetch")) {
@@ -121,11 +115,10 @@ loginService、customerBhvはインスタンスがGuiceからDIされていま�
 		throw new ErrorMessageException("operationType notfound :" + op);
 	}
 ```
-
 検索の場合は、fetchProcが呼ばれる。  
 `throw new ErrorMessageException("セッションがありません。再度ログインして下さい。");`の様に、エラーの場合は、ErrorMessageExceptionをthrowすれば、自動的に データベースは RollBackして、エラーメッセージ対応のJsonがClientに送られる。  
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 182-204
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 144-166
 ```Java
 	private HashMap fetchProc(HashMap params, HttpServletRequest request,
 			Session session, Login login) {
@@ -154,7 +147,7 @@ loginService、customerBhvはインスタンスがGuiceからDIされていま�
 `setupQueryCriteria(cb, data);`で、検索条件が、Queryに変換される。
 検索された行単位のデータは、entityToMapで、Mapに変換される。
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 206-212
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 168-174
 ```Java
 	private Map entityToMap(Customer entity) {
 		Map map = BeanUtil.copyBeanToNewMap(
@@ -174,11 +167,11 @@ loginService、customerBhvはインスタンスがGuiceからDIされていま�
 ```
 dateConverter、timestampConverter、timeConverterがあります。
 
-`return WebUtil.setFetchResult(ar, 0, 0, res.size());`で、Clientに送られるJsonの基になるHashMapが作られます。  
+fetchProcの`return WebUtil.setFetchResult(ar, 0, 0, res.size());`で、Clientに送られるJsonの基になるHashMapが作られます。  
 ##更新ボタンが押された時（新規追加時）##
 "operationType"　に　"add"が設定されて来ますので、検索ボタンが押された時と同様のFlowを通り、insertProcが呼ばれます。
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 156-172
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 118-134
 ```Java
 	private HashMap insertProc(HashMap params, HttpServletRequest request,
 			Session session, Login login) throws Exception {
@@ -199,7 +192,7 @@ dateConverter、timestampConverter、timeConverterがあります。
 	}
 ```
 dupCheck(entity)で、cusCdが既に存在するかチェックされます。
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 174-180
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 136-142
 ```Java
 	private boolean dupCheck(Customer entity) {
 		ListResultBean<Customer> selectList = customerBhv.selectList(cb -> {
@@ -213,7 +206,7 @@ dupCheck(entity)で、cusCdが既に存在するかチェックされます。
 ##更新ボタンが押された時（更新時）##
 "operationType"　に　"update"が設定されて来ますので、検索ボタンが押された時と同様のFlowを通り、updateProcが呼ばれます。
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 132-154
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 94-116
 ```Java
 	private HashMap updateProc(HashMap params, HttpServletRequest request,
 			Session session, Login emp) throws Exception {
@@ -244,7 +237,7 @@ dupCheck(entity)で、cusCdが既に存在するかチェックされます。
 ##削除ボタンが押された時##
 "operationType"　に　"update"が設定されて来ますので、検索ボタンが押された時と同様のFlowを通り、deleteProcが呼ばれます。
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 104-118
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 66-80
 ```Java
 	private HashMap deleteProc(HashMap params, HttpServletRequest request,
 			Session session, Login emp) {
@@ -264,7 +257,7 @@ dupCheck(entity)で、cusCdが既に存在するかチェックされます。
 ```
 getDelFlagMaxValueで、　delFlagの現存の最大値を取得します。
 
-[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 120-130
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 82-92
 ```Java
 	private int getDelFlagMaxValue(Customer customer) {
 		ListResultBean<Customer> list = customerBhv.selectList(cb -> {
