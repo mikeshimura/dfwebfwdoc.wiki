@@ -1,5 +1,5 @@
 #Frontendプログラムの自動生成#
-
+それでは、下記 Sqlで新たにtest_tableを作成しましょう。
 ```Sql
 CREATE TABLE test_table
 (
