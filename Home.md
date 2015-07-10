@@ -62,4 +62,7 @@ Java版は、[DBFlute](http://dbflute.seasar.org/), [Guice](https://github.com/g
 
 Go版は、[Go-DBFlute](https://github.com/mikeshimura/dbflute), [GIN](https://github.com/gin-gonic/gin)を使用しています。
 ##Frontendプログラムの自動生成##
+[Frontendプログラムの自動生成](https://github.com/mikeshimura/dfwebfwdoc/wiki/FrontGene)
 ##Backendプログラムの自動生成##
+[Javaの自動生成](https://github.com/mikeshimura/dfwebfwdoc/wiki/JavaGene)  
+[Goの自動生成](https://github.com/mikeshimura/dfwebfwdoc/wiki/GoGene)

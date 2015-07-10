@@ -3,8 +3,10 @@
 ##検索ボタンが押された時##
 customerjsx.js　行番号 119-120
 
-    <b.Button bsSize="xsmall" bsStyle="primary" onClick={$w.handleClick}
-      name="btncustomer_Search" style={{width:60,marginLeft:10}}>検索</b.Button>
+```JavaScript
+<b.Button bsSize="xsmall" bsStyle="primary" onClick={$w.handleClick}
+  name="btncustomer_Search" style={{width:60,marginLeft:10}}>検索</b.Button>
+```
 
 変更されると、onClickイベントが発生するので、$w.handleClickが呼ばれる。
 
