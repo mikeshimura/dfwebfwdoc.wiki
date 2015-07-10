@@ -1,5 +1,5 @@
 #Java版の説明#
-
+ここでは、Customer管理 標準画面を基に説明を行う。
 ##画面OPEN GET Request処理##
 メニュー画面で、「Customer管理 標準」ボタンを押すと、/customer のGET　Requestがなされる。
 
@@ -55,4 +55,89 @@ $c.login.name = 'Administrator';
 <LINK rel="stylesheet" href="/static/css/main.css">
 </body>
 </html>
+```
+
+画面毎に、基本的に　"/js/customer.js"、"/js/customerjsx.js"の２つのファイルのみ書き換えれば良い。  
+
+##検索ボタンが押された時##
+/ajax/customer にPOSTでJsonが送られる。（[API](https://github.com/mikeshimura/dfwebfwdoc/wiki/API)参照)
+
+[AjaxRouter.java](https://gist.github.com/mikeshimura/d46727c1423a84abe650)の行番号 55-63
+
+```Java
+	@POST
+	@Path("customer")
+	@Produces("application/json;charset=UTF-8")
+	public String customer(String str, @Context HttpServletRequest request,
+			@Context HttpServletResponse response) throws Exception {
+		AjaxUtil ajaxUtil=injector.getInstance(AjaxUtil.class);
+		return ajaxUtil.invoke(str, request, response,"execute",
+				CustomerService.class);
+	}
+```
+Reflectionを使用し、CustomerService#executeを呼び出す。   
+Post MessageのJsonは、HashMapに変換されている。  
+CustomerServiceは、自動生成されたものを若干修正・追加して使用する。（[Javaの自動生成](https://github.com/mikeshimura/dfwebfwdoc/wiki/JavaGene)参照）
+
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 41-68
+```Java
+	public HashMap execute(HashMap params, HttpServletRequest request,
+			HttpServletResponse response) throws Exception {
+		Session session = loginService.getSessionFromRequestCookie(request);
+		if (session == null) {
+			throw new ErrorMessageException("セッションがありません。再度ログインして下さい。");
+		}
+		Login emp = loginService.getLoginFromSession(session);
+		loginService.checkLogin(session, params);
+		ArrayList transactions = (ArrayList) params.get("transactions");
+		if (transactions != null) {
+			return transaction(transactions, request, session, emp, params);
+		}
+ 
+		String op = (String) params.get("operationType");
+		if (op.equals("fetch")) {
+			return fetchProc(params, request, session, emp);
+		}
+		if (op.equals("update")) {
+			return updateProc(params, request, session, emp);
+		}
+		if (op.equals("remove")) {
+			return deleteProc(params, request, session, emp);
+		}
+		if (op.equals("add")) {
+			return insertProc(params, request, session, emp);
+		}
+		throw new ErrorMessageException("operationType notfound :" + op);
+	}
+```
+
+検索の場合は、fetchProcが呼ばれる。  
+`throw new ErrorMessageException("セッションがありません。再度ログインして下さい。");`の様に、エラーの場合は、ErrorMessageExceptionをthrowすれば、自動的に データベースは RollBackして、エラーメッセージ対応のJsonがClientに送られる。  
+
+[CustomerService.java](https://gist.github.com/mikeshimura/a02fa7fbc5489d5ecf8c)の行番号 41-68
+
+```Java
+	private HashMap fetchProc(HashMap params, HttpServletRequest request,
+			Session session, Login login) {
+		DBFluteUtil.setUserProcessToAccessContext(login.getLoginId(),
+				"customer:fetch");
+		HashMap data = (HashMap) params.get("data");
+		int maxRecord = Integer.parseInt((String) data.get("maxRecord"));
+		ListResultBean<Customer> res = customerBhv.selectList(cb -> {
+			cb.query().setDelFlag_Equal(0);
+			cb.query().addOrderBy_CusCd_Asc();
+			cb.paging(maxRecord, 1);
+	
+			try {
+				setupQueryCriteria(cb, data);
+			} catch (Exception e) {
+	
+				CommonUtil.putStacktraceToLog(log, e);
+				throw new ErrorMessageException(e.getMessage());
+			}
+		});
+		List<Map> ar = res.stream().map(entity -> entityToMap(entity))
+				.collect(Collectors.toList());
+		return WebUtil.setFetchResult(ar, 0, 0, res.size());
+	}
 ```
