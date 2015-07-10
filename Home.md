@@ -49,7 +49,7 @@ Frontendは、[React](http://facebook.github.io/react/)、[React-Bootstrap](http
 [Frontendの説明](https://github.com/mikeshimura/dfwebfwdoc/wiki/Front)
 ##Backendプログラムの説明##
 Backendは、JAVA版とGO版の２種類ありますが、機能は同じになる様にしています。
-
+なお論理削除機能については、[論理削除機能の説明](https://github.com/mikeshimura/dfwebfwdoc/wiki/LogDel)参照。
 
 [Java版の説明](https://github.com/mikeshimura/dfwebfwdoc/wiki/Java)
 
