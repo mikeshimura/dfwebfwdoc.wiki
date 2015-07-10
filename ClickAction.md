@@ -11,13 +11,13 @@ customerjsx.js　行番号 119-120
 変更されると、onClickイベントが発生するので、$w.handleClickが呼ばれる。
 
 customer.coffee 行番号　6-18
-
-    $w.handleClick = (e) ->
-      name=e.target.name
-      この間省略
-      if name == "btncustomer_Search"
-        $w.customer_formSearch()
-
+```CoffeeScript
+$w.handleClick = (e) ->
+  name=e.target.name
+  この間省略
+  if name == "btncustomer_Search"
+    $w.customer_formSearch()
+```
 $w.customer_formSearchが呼ばれる。
 
 customer.coffee 行番号　32-35
