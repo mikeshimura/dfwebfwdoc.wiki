@@ -154,8 +154,8 @@ func (p *Customer) Fetch(data map[string]interface{}) {
 	p.context.JSON(200, dfweb.SetNormalFetchResult(list))
 }
 ```
-`p.SetupCriteria(cbx, data)`で、検索条件が、Queryに変換される。
-検索されたデータは、p.ResultToMapで、df.Listに変換される。
+`p.SetupCriteria(cbx, data)`で、検索条件が、Queryに変換される。  
+検索されたデータは、p.ResultToMapで、df.Listに変換される。  
 [customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 162-170
 ```Go
 func (p *Customer) ResultToMap(res *df.ListResultBean) *df.List {
@@ -168,17 +168,111 @@ func (p *Customer) ResultToMap(res *df.ListResultBean) *df.List {
 	return reslist
 }
 ```
-行単位のデータは、p.EntityToMapで、Mapに変換される。
+行単位のデータは、p.EntityToMapで、Mapに変換される。  
 [customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 171-173
 ```Go
 func (p *Customer) EntityToMap(entityi *df.Entity) map[string]interface{} {
 	return dfweb.NewEntityToMap(entityi, []string{"cusCd", "name", "addr", "bldg", "cusConSec", "cusConName", "tel", "salesAmount", "id", "versionNo"})
 }
 ```
-なおJava版と異なり、日付型、Timestamp型、Time型の場合も自動的に変換される。  
-Fetchの`p.context.JSON(200, dfweb.SetNormalFetchResult(list))`で、Clientに送られるJsonが作られます。  
-
-
+なおJava版と異なり、日付型、Timestamp型、Time型の場合も自動的に変換される。    
+Fetchの`p.context.JSON(200, dfweb.SetNormalFetchResult(list))`で、Clientに送られるJsonが作られます。 
+##更新ボタンが押された時（新規追加時）##
+"operationType"　に　"add"が設定されて来ますので、検索ボタンが押された時と同様のFlowを通り、Insertが呼ばれます。   
+[customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 66-81
+```Go
+func (p *Customer) Insert(data map[string]interface{}) {
+	p.ctx.Put("Process", "godbfexan:insert")
+	entityx := entity.CreateCustomer()
+	var e df.Entity = entityx
+	dfweb.MapToEntity(data, &e, "Customer", false)
+	if p.DupCheck(entityx) {
+		panic("この CustomerCodeは既に使用されています。")
+	}
+	_, err := bhv.CustomerBhv_I.Insert(entityx, p.tx, p.ctx)
+	if err != nil {
+		panic("Insert Error:" + err.Error())
+	}
+	var ee df.Entity = entityx
+	rmap := p.EntityToMap(&ee)
+        p.context.JSON(200, dfweb.SetSingleFetchResult(rmap))
+}
+```
+p.DupCheck(entityx)で、cusCdが既に存在するかチェックされます。  
+[customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 66-81
+```Go
+func (p *Customer) DupCheck(entityx *entity.Customer) bool {
+	cbx := cb.CreateCustomerCB()
+	cbx.Query().SetDelFlag_Equal(0)
+	cbx.Query().SetCusCd_Equal(entityx.GetCusCd())
+	res, err := bhv.CustomerBhv_I.SelectList(cbx, p.tx)
+	if err != nil {
+		panic(err.Error())
+	}
+	return res.AllRecordCount > 0
+}
+```
+なお返されるレコードが１件だけだので、`dfweb.SetSingleFetchResult`が呼ばれます。  
+##更新ボタンが押された時（更新時）##
+"operationType"　に　"update"が設定されて来ますので、検索ボタンが押された時と同様のFlowを通り、Updateが呼ばれます。  
+[customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 82-99    
+```Go
+func (p *Customer) Update(data map[string]interface{})  {
+	p.ctx.Put("Process", "godbfexan:update")
+	entityx := entity.CreateCustomer()
+	var e df.Entity = entityx
+	dfweb.MapToEntity(data, &e, "Customer", true)
+	old := p.getOld(entityx.GetId())
+	if old.GetCusCd() != entityx.GetCusCd() &&
+		p.DupCheck(entityx) {
+		panic("この CustomerCodeは既に使用されています。")
+	}
+	_, err := bhv.CustomerBhv_I.Update(entityx, p.tx, p.ctx)
+	if err != nil {
+		panic("Update Error:" + err.Error())
+	}
+	var ee df.Entity = entityx
+	rmap := p.EntityToMap(&ee)
+	p.context.JSON(200, dfweb.SetSingleFetchResult(rmap))
+}
+```
+`if old.GetCusCd() != entityx.GetCusCd() && p.DupCheck(entityx)`により、CusCdが変更された場合のみ、dupCheckされます  
+##削除ボタンが押された時##
+"operationType"　に　"update"が設定されて来ますので、検索ボタンが押された時と同様のFlowを通り、Deleteが呼ばれます。  
+[customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 100-111    
+```Go
+func (p *Customer) Delete(id float64) {
+	p.ctx.Put("Process", "godbfexan:delete")
+	entityx := p.getOld(int64(id))
+	entityx.SetDelFlag(p.getDelFlagMaxValue(entityx) + 1)
+	_, err := bhv.CustomerBhv_I.Update(entityx, p.tx, p.ctx)
+	if err != nil {
+		panic("Delete Error:" + err.Error())
+	}
+	var ee df.Entity = entityx
+	rmap := p.EntityToMap(&ee)
+	p.context.JSON(200, dfweb.SetSingleFetchResult(rmap))
+}
+```
+p.getDelFlagMaxValueで、　delFlagの現存の最大値を取得します。
+[customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 112-126    
+```Go
+func (p *Customer) getDelFlagMaxValue(entityx *entity.Customer) int64 {
+	cbx := cb.CreateCustomerCB()
+	cbx.Query().SetCusCd_Equal(entityx.GetCusCd())
+	cbx.Query().AddOrderBy_DelFlag_Desc()
+	cbx.FetchFirst(1)
+	res, err := bhv.CustomerBhv_I.SelectList(cbx, p.tx)
+	if err != nil {
+		panic(err.Error())
+	}
+	if res.AllRecordCount == 1 {
+		return (res.List.Get(0)).(*entity.Customer).GetDelFlag()
+	}
+	panic("DelFlag Max not found")
+	return 1
+}
+```
 
 
 
