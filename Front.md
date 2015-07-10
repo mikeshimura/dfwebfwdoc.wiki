@@ -53,6 +53,7 @@ RCD Store: テーブルの検索、更新、新規挿入、削除の処理。　
 ##Validation処理の例##
 [Validation処理の概要](https://github.com/mikeshimura/dfwebfwdoc/wiki/Validation)
 ##主な Global変数##
+```CoffeeScript
 b=ReactBootstrap  
 $w.app=Applicationインスタンス （$w.app.state, $w.app.setState(）)
 $w.flux=Fluxインスタンス
@@ -62,5 +63,6 @@ $w.flux.stores.RCD=$w.rcdStore=RCD Store
 $w.handleChange=Change Event Handler
 $w.handleClick=OnClick Event Handler
 $w.flux.actions.XXXX action
+```
 ##こんな時はどうする##
 [HowTo](https://github.com/mikeshimura/dfwebfwdoc/wiki/HowTo)
