@@ -254,7 +254,7 @@ func (p *Customer) Delete(id float64) {
 	p.context.JSON(200, dfweb.SetSingleFetchResult(rmap))
 }
 ```
-p.getDelFlagMaxValueで、　delFlagの現存の最大値を取得します。
+p.getDelFlagMaxValueで、　delFlagの現存の最大値を取得します。  
 [customer.go](https://gist.github.com/mikeshimura/a6e0efa328cb13df34e1)の行番号 112-126    
 ```Go
 func (p *Customer) getDelFlagMaxValue(entityx *entity.Customer) int64 {
