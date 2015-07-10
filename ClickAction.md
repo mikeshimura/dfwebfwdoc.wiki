@@ -21,29 +21,29 @@ $w.handleClick = (e) ->
 $w.customer_formSearchが呼ばれる。
 
 customer.coffee 行番号　32-35
-
-    $w.customer_formSearch = () ->
-      criteria=$c.createCriteria($w.app.state.customer_search,["cusCd","name"])
-      maxRecord=$w.app.state.customer_search.maxRecord
-      $w.flux.actions.$c_rcd_fetch($w.app.state.customer,$w.app.state.customer_form,"customer",criteria,maxRecord)
-
+```CoffeeScript
+$w.customer_formSearch = () ->
+  criteria=$c.createCriteria($w.app.state.customer_search,["cusCd","name"])
+  maxRecord=$w.app.state.customer_search.maxRecord
+  $w.flux.actions.$c_rcd_fetch($w.app.state.customer,$w.app.state.customer_form,"customer",criteria,maxRecord)
+```
 criteriaに検索条件が設定される。  
 maxRecordに、最大検索行が設定される。  
 これらを、Parameterに $w.flux.actions.$c_rcd_fetch　actionが呼ばれる。
 例えば 検索条件に「先頭」「C1」だと、下記データがServerに送られる。
 
-
-    {
-    	"operationType":"fetch",
-    	"data":{
-    		"criteria":[
-    			{"fieldName":"cusCd","operator":"starts with","start":"C1","end":""},
-    			{"fieldName":"name","operator":"starts with","start":"","end":""}
-    		],
-    		"maxRecord":"300"
-    	}
-    }
-
+```CoffeeScript
+{
+	"operationType":"fetch",
+	"data":{
+		"criteria":[
+			{"fieldName":"cusCd","operator":"starts with","start":"C1","end":""},
+			{"fieldName":"name","operator":"starts with","start":"","end":""}
+		],
+		"maxRecord":"300"
+	}
+}
+```
 ServerのURLは、　stateのcustomer url `url:"/ajax/customer"`で、設定されている。  
 なお、ChromeのDeveloper Toolsで見るのがお勧めです。 React用拡張もあります。  
 
