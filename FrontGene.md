@@ -60,6 +60,8 @@ L1に検索項目のリストを入力します。ここでは、「:testId:test
 「実行」ボタンを押しますと、自動生成されたものが、実行結果に表示されます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem3.jpg)
 [自動生成されたtesttablejsx.js](https://gist.github.com/mikeshimura/6d57c272c359e25819f7)
+これを修正した[出来上がりtesttablejsx.js](https://gist.github.com/mikeshimura/da0ed2b84ada865ba772)
+Diffをとると、下記の通り6行の修正のみです。  
 ```Diff
 @@ -4,7 +4,7 @@
  $w.width=900;
