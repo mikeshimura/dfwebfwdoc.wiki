@@ -113,3 +113,4 @@ Diffをとると、下記の通り6行の修正のみです。
                defaultValue={this.state.testtable_search.testNbr} onChange={$w.handleChange} />
            </b.Col>
 ```
+勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
