@@ -61,7 +61,7 @@ L1に検索項目のリストを入力します。ここでは、「:testId:test
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem3.jpg)
 [自動生成されたtesttablejsx.js](https://gist.github.com/mikeshimura/6d57c272c359e25819f7)
 これを修正した[出来上がりtesttablejsx.js](https://gist.github.com/mikeshimura/7f12be0891e62d905bc5)
-Diffをとると、下記の通り7行の修正のみです。  
+Diffをとると、下記の通り9行の修正のみです。  
 ```Diff
 @@ -4,7 +4,7 @@
  $w.width=900;
@@ -116,10 +116,27 @@ Diffをとると、下記の通り7行の修正のみです。
                 name={"testtable_search#testNbr"}
                defaultValue={this.state.testtable_search.testNbr} onChange={$w.handleChange} />
            </b.Col>
+ @@ -289,6 +289,7 @@ $w.Application = React.createClass({
+           <b.Col xs={3}>
+           <b.Input type="text" value={this.state.testtable_form.id}
+             name="testtable_form#id" onChange={$w.handleChange}
++            disabled
+             style={{height:24,fontSize:12,width:"100%"}}/>
+           </b.Col>
+       </b.Row>
+ @@ -298,6 +299,7 @@ $w.Application = React.createClass({
+           <b.Col xs={3}>
+           <b.Input type="text" value={this.state.testtable_form.versionNo}
+             name="testtable_form#versionNo" onChange={$w.handleChange}
++            disabled
+             style={{height:24,fontSize:12,width:"100%"}}/>
+           </b.Col>
+       </b.Row>
 ```
 `$w.tableColW={c1:50,c2:90,c3:120,c4:50,c5:50,c6:50}`の修正は、一覧表示幅の最適化。  
 `testDate:"=",`の修正は、検索が文字列でないので、Defaultを「先頭」から「=」に修正。  
 `options={$c.numberOption}`の修正は、検索が文字列でないので、Dropdownリストの表示内容の修正。  
-検索がすべて文字列であれば、一覧表示幅の最適化のみの修正一行だけです。  
+`disabled`は、入力不可項目の設定です。
+検索がすべて文字列であれば、一覧表示幅の最適化と入力不可項目の設定の３行だけです。  
 
 勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
