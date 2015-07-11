@@ -11,7 +11,7 @@ primary キーは、id（自動生成） で、cus_cdは、Uniqueという制約
 ```
 ここで　web.CustomerHtml　を呼ぶ
 
-[web.go](https://gist.github.com/mikeshimura/3203418e3a2d47dfa51a)の行番号 60-67
+[web.go](https://gist.github.com/mikeshimura/209a0e03f1f479f8a54d)の行番号 60-67
 ```Go
 func CustomerHtml(c *gin.Context) {
 	title := "CUSTOMER管理"
@@ -25,7 +25,7 @@ func CustomerHtml(c *gin.Context) {
 htmlにImportする　JavaScript/cssを指定しています。  
 画面毎に、基本的に　"/js/customer.js"、"/js/customerjsx.js"の２つのファイルのみ書き換えれば良い  
 ここで　GenerateAuthorizedScreen を呼んでいます。  
-[web.go](https://gist.github.com/mikeshimura/3203418e3a2d47dfa51a)の行番号 60-67
+[web.go](https://gist.github.com/mikeshimura/3203418e3a2d47dfa51a)の行番号 85-101
 ```Go
 func GenerateAuthorizedScreen(
 	c *gin.Context, title string, js []string, jslib []string, css []string, script []string) {
