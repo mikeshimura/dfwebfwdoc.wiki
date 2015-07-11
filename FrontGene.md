@@ -35,4 +35,79 @@ doc.bat を実行するとoutput フォルダに、データベースの内容�
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool2.jpg)
 Login ID「admin」 Password「admin」 で　「Login」ボタンを押します。
 「XML Upload」ボタンを押すと下記画面が開きます。
-![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-up1.jpg) 
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-up1.jpg)
+DB欄で「PostgreSQL」を選び、Databaseに「dftest」を入力し、Textareaに、project-schema-postgresql.xmlを貼り付けます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-up2.jpg)
+「Upload」ボタンを押しますと、このデータが取り込まれます。
+なおこのサイトは、共用でデータベース容量の制限がありますので、こちらで消去する事があります。
+メニュー画面で、「Column Select」を押すと下記画面が開きます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-col.jpg)
+DB欄で「PostgreSQL」を選び、Database「dftest」,Table「testTable」を選ぶと、画面の状況になります。  
+ALL ITEMがデータベースのテーブル定義のすべての項目。  
+SELECT ITEMが上記から共通更新項目とdelFlagを抜いたものになります。  
+通常は、SELECT ITEMが画面表示に必要十分と思いますが、必要により、Editorで画面表示項目を編集する事が出来ます。  
+また自動生成の検索項目もここで選ぶと楽になります。  
+メニュー画面で、「自動生成」を押すと下記画面が開きます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem1.jpg)
+先ず検索ボタンを押します、検索条件に従い Templateが検索されDropdown Listに設定されます。  
+ここでは、標準のFrontend自動生成ですので、「jsxcrud1」を選びます。
+Parameter欄に、入力が必要なParameterが表示されます。  
+DB欄で「PostgreSQL」を選び、Database「dftest」,Table「testTable」を選びます。  
+P1に、testtableと入力します。 これが画面表示 URL Pathになります。 Ajaxも同じです。  
+P2に画面タイトルを入力します。  
+L1に検索項目のリストを入力します。ここでは、「:testId:testDate:testTimestamp:testNbr:」と入力します。  
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem2.jpg)
+「実行」ボタンを押しますと、自動生成されたものが、実行結果に表示されます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem3.jpg)
+[自動生成されたtesttablejsx.js](https://gist.github.com/mikeshimura/6d57c272c359e25819f7)
+```Diff
+@@ -4,7 +4,7 @@
+ $w.width=900;
+ $w.height=800;
+ $w.tableHeight=340;
+-$w.tableColW={c1:50,c2:50,c3:50,c4:50,c5:50,c6:50}
++$w.tableColW={c1:50,c2:90,c3:120,c4:50,c5:50,c6:50}
+ $w.testtableRows = React.createClass({
+ 
+     render: function() {
+ @@ -63,10 +63,10 @@ $w.Application = React.createClass({
+                   testId:"starts with",
+                   testId_s:"",
+                   testId_e:"",
+-                  testDate:"starts with",
++                  testDate:"=",
+                   testDate_s:"",
+                   testDate_e:"",
+-                  testTimestamp:"starts with",
++                  testTimestamp:"=",
+                   testTimestamp_s:"",
+                   testTimestamp_e:"",
+                   testNbr:"starts with",
+ @@ -150,7 +150,7 @@ $w.Application = React.createClass({
+          <b.Col xs={1} style={{textAlign: "right"}}>testDate
+           </b.Col>
+           <b.Col xs={2} >
+-          <$c.SelectOption options={$c.stringOption} style={{height:24,  fontSize:12}}
++          <$c.SelectOption options={$c.numberOption} style={{height:24,  fontSize:12}}
+                name={"testtable_search#testDate"}
+               defaultValue={this.state.testtable_search.testDate} onChange={$w.handleChange} />
+           </b.Col>
+ @@ -171,7 +171,7 @@ $w.Application = React.createClass({
+          <b.Col xs={1} style={{textAlign: "right"}}>testTimestamp
+           </b.Col>
+           <b.Col xs={2} >
+-          <$c.SelectOption options={$c.stringOption} style={{height:24,  fontSize:12}}
++          <$c.SelectOption options={$c.numberOption} style={{height:24,  fontSize:12}}
+                name={"testtable_search#testTimestamp"}
+               defaultValue={this.state.testtable_search.testTimestamp} onChange={$w.handleChange} />
+           </b.Col>
+ @@ -192,7 +192,7 @@ $w.Application = React.createClass({
+          <b.Col xs={1} style={{textAlign: "right"}}>testNbr
+           </b.Col>
+           <b.Col xs={2} >
+-          <$c.SelectOption options={$c.stringOption} style={{height:24,  fontSize:12}}
++          <$c.SelectOption options={$c.numberOption} style={{height:24,  fontSize:12}}
+                name={"testtable_search#testNbr"}
+               defaultValue={this.state.testtable_search.testNbr} onChange={$w.handleChange} />
+           </b.Col>
+```
