@@ -163,9 +163,10 @@ loginService、customerBhvはインスタンスがGuiceからDIされていま�
 		Map map = BeanUtil.copyBeanToNewMap(
 				newEntity,
 				include("id", "currenceCode", "startDate", "rate", "rateUsd",
-						"versionNo").dateConverter("yyyy/MM/dd", "startDate"))
+						"versionNo")
+       ConvUtil.dateConverter(map,"yyyy/MM/dd","startDate");
 ```
-dateConverter、timestampConverter、timeConverterがあります。
+dateConverter、timestampConverter、timeConverterがあり、可変長引数に対応しています。
 
 fetchProcの`return WebUtil.setFetchResult(ar, 0, 0, res.size());`で、Clientに送られるJsonの基になるHashMapが作られます。  
 ##更新ボタンが押された時（新規追加時）##

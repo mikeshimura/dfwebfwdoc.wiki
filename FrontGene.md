@@ -138,7 +138,8 @@ Diffをとると、下記の通り9行の修正のみです。
 `testDate:"=",`の修正は、検索が文字列でないので、Defaultを「先頭」から「=」に修正。  
 `options={$c.numberOption}`の修正は、検索が文字列でないので、Dropdownリストの表示内容の修正。  
 `disabled`は、入力不可項目の設定です。
-検索がすべて文字列であれば、一覧表示幅の最適化と入力不可項目の設定の３行だけです。  
+検索がすべて文字列であれば、一覧表示幅の最適化と入力不可項目の設定の３行だけです。
+static/js/jsxcomp.batを実行すると  static/jsx/配下のjsx Programは、JavascriptにCompile（変換）されて、static/js/配下の同じ名前のProgramになります。
 
 勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
 ##coffeeファイルの自動生成##
@@ -149,6 +150,8 @@ P1、L1もそのままでOKです。
 実行を押すと、coffee ファイルが自動生成されます。  
 [自動生成されたtesttable.coffee](https://gist.github.com/mikeshimura/ece991b841eee752a12a)  
 こちらは、全く修正が不要です。  
+static/js/coffeecomp.battを実行すると　.coffee ProgramはCompileされて　.js ファイルになります。   
+Eclipseの External Toolに登録して置くと、使い勝手が良いです。（jsxのCompileも含めて)
 勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
 
 出来上がった画面は、下記の通りです。 
