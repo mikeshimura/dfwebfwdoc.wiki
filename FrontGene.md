@@ -28,6 +28,11 @@ doc.bat を実行するとoutput フォルダに、データベースの内容�
 
 これで、データベースの最新定義がschemaフォルダのproject-schema-postgresql.xmlに生成されました。
 それでは、http://df-tool.herokuapp.com/　にAccessして下さい。  
-下記画面が開ます。
+下記画面が開きます。
 
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool1.jpg)
+「LOGIN」ボタンを押すと下記ダイアログが開きます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool2.jpg)
+Login ID「admin」 Password「admin」 で　「Login」ボタンを押します。
+「XML Upload」ボタンを押すと下記画面が開きます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-up1.jpg) 
