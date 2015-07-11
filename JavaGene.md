@@ -19,6 +19,7 @@
 	}
 ```
 これを９１行目の下当たりに追加します。
+なおTESTするのであれば、Menuがlocalhost:8080 であれば、LOGIN後　localhost:8080/testtableにアクセスすれば、閲覧可能です。
 ##Ajax処理##
 [AjaxRouter.java](https://gist.github.com/mikeshimura/d46727c1423a84abe650)
 ```Java

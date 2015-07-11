@@ -19,6 +19,7 @@ func TestTableHtml(c *gin.Context) {
 }
 ```
 これを８４行目の下当たりに追加します。
+なおTESTするのであれば、Menuがlocalhost:8080 であれば、LOGIN後　localhost:8080/testtableにアクセスすれば、閲覧可能です。
 
 ##Ajax処理##
 [server.go](https://gist.github.com/mikeshimura/3203418e3a2d47dfa51a)
