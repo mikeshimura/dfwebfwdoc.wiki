@@ -40,4 +40,38 @@ $W_LOGIN_SUCCESSの指定内容は下記の通りです。
     @emit "loginComplete"
     return
 ```
+##画面初期化時にDropdownに表示するデータを取得したい##
+jsxファイルに下記指定をして、起動Functionを指定します。
+```Jsx
+  componentDidMount: function() {
+      $w.flux.actions.getdbs()
+  }
+```
+getdbsの定義は。
 
+```Coffee
+  getdbs:() ->
+    params = {
+      operationType: "getdbs"
+    }
+    $c.ajaxPostJson("/ajax/systbl",params,"application/json",
+      $c.ajaxCallback.bind(this,params,$w.constants.$W_getdbs_SUCCESS))
+```
+$W_getdbs_SUCCESSの実装は。
+```Coffee
+@bindActions $w.constants.$W_getdbs_SUCCESS, @getdbsSuccess
+```
+```Coffee
+  getdbsSuccess: (res) -> 
+    @data.dbs=res.response.data
+    @data.database=[]
+    @data.table=[]
+    @data.items=[]
+    @emit "change"
+    return
+```
+これで、state.page.dbsに取得したデータが設定されます。
+下記の様に使用出来ます。
+```Jsx
+          <$c.SelectOption options={this.state.page.dbs} style={{height:24,  fontSize:12}}
+```
