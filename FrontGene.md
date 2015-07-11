@@ -26,20 +26,20 @@ jdbc.bat を実行すると、データベースの最新定義が取り込ま�
 generate.batを実行すると、プログラムの自動生成が行われます。  
 doc.bat を実行するとoutput フォルダに、データベースの内容とHistoryがHTMLで作成されます。  
 
-これで、データベースの最新定義がschemaフォルダのproject-schema-postgresql.xmlに生成されました。
+これで、データベースの最新定義がschemaフォルダのproject-schema-postgresql.xmlに生成されました。  
 それでは、http://df-tool.herokuapp.com/　にAccessして下さい。  
 下記画面が開きます。
 
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool1.jpg)
 「LOGIN」ボタンを押すと下記ダイアログが開きます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool2.jpg)
-Login ID「admin」 Password「admin」 で　「Login」ボタンを押します。
+Login ID「admin」 Password「admin」 で　「Login」ボタンを押します。  
 「XML Upload」ボタンを押すと下記画面が開きます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-up1.jpg)
 DB欄で「PostgreSQL」を選び、Databaseに「dftest」を入力し、Textareaに、project-schema-postgresql.xmlを貼り付けます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-up2.jpg)
-「Upload」ボタンを押しますと、このデータが取り込まれます。
-なおこのサイトは、共用でデータベース容量の制限がありますので、こちらで消去する事があります。
+「Upload」ボタンを押しますと、このデータが取り込まれます。  
+なおこのサイトは、共用でデータベース容量の制限がありますので、こちらで消去する事があります。  
 メニュー画面で、「Column Select」を押すと下記画面が開きます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-col.jpg)
 DB欄で「PostgreSQL」を選び、Database「dftest」,Table「testTable」を選ぶと、画面の状況になります。  
@@ -47,7 +47,7 @@ ALL ITEMがデータベースのテーブル定義のすべての項目。
 SELECT ITEMが上記から共通更新項目とdelFlagを抜いたものになります。  
 通常は、SELECT ITEMが画面表示に必要十分と思いますが、必要により、Editorで画面表示項目を編集する事が出来ます。  
 また自動生成の検索項目もここで選ぶと楽になります。
-##jsxファイルの自動生成##  
+##jsxファイルの自動生成##
 メニュー画面で、「自動生成」を押すと下記画面が開きます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem1.jpg)
 先ず検索ボタンを押します、検索条件に従い Templateが検索されDropdown Listに設定されます。  
@@ -149,4 +149,7 @@ P1、L1もそのままでOKです。
 実行を押すと、coffee ファイルが自動生成されます。  
 [自動生成されたtesttable.coffee](https://gist.github.com/mikeshimura/ece991b841eee752a12a)  
 こちらは、全く修正が不要です。  
+勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
 
+出来上がった画面は、下記の通りです。  
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/testtable-front.jpg)
