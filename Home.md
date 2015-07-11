@@ -1,6 +1,8 @@
 #MikeshimuraのDBFlute Web Framework#
 
 DB変更に強い現場指向O/Rマッパの[DBFlute](http://dbflute.seasar.org/)をベースに、データベースのテーブルを作成するだけで標準的な機能の画面（FrontendとBakcend共）を数分から数十分で、ほぼ自動生成する業務用Frameworkです。  
+例えば下記画面が、データベースのテーブルを作成後、自動生成機能を使う事により、Frontendは僅か９行の追加・修正、BackendはJavaであればRouter部分のコピペと９行の追加・修正、GoであればRouter部分のコピペと６追加・行の修正で出来ます。
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/testtable-front.jpg)
 ##特長##
 - メニュー画面でログイン後、ボタン等で指定した画面がブラウザの新しいタブで開きます。
 

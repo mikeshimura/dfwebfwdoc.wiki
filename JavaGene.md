@@ -11,7 +11,7 @@
 	@Produces("text/html;charset=UTF-8")
 	public String testtable(@Context HttpServletRequest request, @Context HttpServletResponse response)
 			throws Exception {
-		return screenSecurityUtil.generateAuthorizedScreen(request, response, "CUSTOMER管理",
+		return screenSecurityUtil.generateAuthorizedScreen(request, response, "TEST TABLE 管理",
 				new String[] { "/js/$c.js", "/js/$v.js", "/js/testtable.js", "/js/_cjsx.js", "/js/testtablejsx.js" },
 				new String[] { "/js/lib/fluxxor.js", "/js/lib/react.js", "/js/lib/react-bootstrap.js",
 						"/js/lib/jquery-1.11.1.js", "/js/lib/lodash.js" },
@@ -36,6 +36,7 @@
 これを７４行目の下当たりに追加します。
 ##TestTableService.javaの自動生成##
 Frontendプログラムの自動生成を参考に、Template「javacrud1」を選びます。  
+タブ機能画面は同じ「javacrud1」、「javacrudin」を選ぶとインライン機能画面となります。  
 DB欄からTableは、そのまま変更なしです。  
 必要なParameterは、P1 Packageなので、 P1にPackageここでは「godbfexam」を入力します。   
 実行を押すと、TestTableService.javaが自動生成されます。  

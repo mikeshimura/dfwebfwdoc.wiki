@@ -51,7 +51,8 @@ SELECT ITEMが上記から共通更新項目とdelFlagを抜いたものにな�
 メニュー画面で、「自動生成」を押すと下記画面が開きます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem1.jpg)
 先ず検索ボタンを押します、検索条件に従い Templateが検索されDropdown Listに設定されます。  
-ここでは、標準のjsx自動生成ですので、「jsxcrud1」を選びます。
+ここでは、標準のjsx自動生成ですので、「jsxcrud1」を選びます。  
+なお、「jsxcrudt」を選ぶとタブ機能画面、「jsxcrudin」を選ぶとインライン機能画面となります。
 Parameter欄に、入力が必要なParameterが表示されます。  
 DB欄で「PostgreSQL」を選び、Database「dftest」,Table「testTable」を選びます。  
 P1に、testtableと入力します。 これが画面表示 URL Pathになります。 Ajaxも同じです。  
@@ -143,7 +144,8 @@ static/js/jsxcomp.batを実行すると  static/jsx/配下のjsx Programは、Ja
 
 勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
 ##coffeeファイルの自動生成##
-次に標準のFrontend自動生成ですので、「coffeecrud1」を選びます。
+次に標準のFrontend自動生成ですので、「coffeecrud1」を選びます。  
+なおタブ機能画面の場合は「coffeecrudt」、インライン機能画面の場合は、「coffeecrudin」を選びます。  
 Parameter欄に、入力が必要なParameterが表示されます。  
 DB欄からTableは、そのまま変更なしです。  
 P1、L1もそのままでOKです。  

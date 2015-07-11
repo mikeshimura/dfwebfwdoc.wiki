@@ -30,6 +30,7 @@ func TestTableHtml(c *gin.Context) {
 
 ##testtable.go自動生成##
 Frontendプログラムの自動生成を参考に、Template「gocrud1」を選びます。  
+タブ機能画面は同じ「gocrud1」、「gocrudin」を選ぶとインライン機能画面となります。    
 DB欄からTableは、そのまま変更なしです。  
 必要なParameterは、P1 Packageなので、 P1にPackageここでは「godbfexam」を入力します。   
 実行を押すと、testtable.goが自動生成されます。  
