@@ -1,12 +1,12 @@
 #Goの自動生成#
 
 ##画面表示設定##
-この部分は自動生成では無く、下記の様に　Copyして一部修正となります。
+この部分は自動生成では無く、下記の様に　Copyして一部修正となります。  
 [server.go](https://gist.github.com/mikeshimura/3203418e3a2d47dfa51a)
 ```Go
 	r.GET("/testtable", web.TestTableHtml)
 ```
-これを３２行目の下当たりに追加します。
+これを３２行目の下当たりに追加します。  
 [web.go](https://gist.github.com/mikeshimura/209a0e03f1f479f8a54d)
 ```Go
 func TestTableHtml(c *gin.Context) {
@@ -28,8 +28,8 @@ func TestTableHtml(c *gin.Context) {
 これを４２行目の下当たりに追加します。
 
 ##testtable.go自動生成##
-Frontendプログラムの自動生成を参考に、Template「gocrud1」を選びます。
-DB欄からTableは、そのまま変更なしです。
+Frontendプログラムの自動生成を参考に、Template「gocrud1」を選びます。  
+DB欄からTableは、そのまま変更なしです。  
 必要なParameterは、P1 Packageなので、 P1にPackageここでは「godbfexam」を入力します。   
 実行を押すと、testtable.goが自動生成されます。  
 [自動生成されたtesttable.go](https://gist.github.com/mikeshimura/c6b43c07d0d8db800874)  
