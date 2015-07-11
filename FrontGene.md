@@ -60,8 +60,8 @@ L1に検索項目のリストを入力します。ここでは、「:testId:test
 「実行」ボタンを押しますと、自動生成されたものが、実行結果に表示されます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem3.jpg)
 [自動生成されたtesttablejsx.js](https://gist.github.com/mikeshimura/6d57c272c359e25819f7)
-これを修正した[出来上がりtesttablejsx.js](https://gist.github.com/mikeshimura/da0ed2b84ada865ba772)
-Diffをとると、下記の通り6行の修正のみです。  
+これを修正した[出来上がりtesttablejsx.js](https://gist.github.com/mikeshimura/7f12be0891e62d905bc5)
+Diffをとると、下記の通り7行の修正のみです。  
 ```Diff
 @@ -4,7 +4,7 @@
  $w.width=900;
@@ -72,7 +72,7 @@ Diffをとると、下記の通り6行の修正のみです。
  $w.testtableRows = React.createClass({
  
      render: function() {
- @@ -63,10 +63,10 @@ $w.Application = React.createClass({
+ @@ -63,13 +63,13 @@ $w.Application = React.createClass({
                    testId:"starts with",
                    testId_s:"",
                    testId_e:"",
@@ -84,7 +84,11 @@ Diffをとると、下記の通り6行の修正のみです。
 +                  testTimestamp:"=",
                    testTimestamp_s:"",
                    testTimestamp_e:"",
-                   testNbr:"starts with",
+-                  testNbr:"starts with",
++                  testNbr:"=",
+                   testNbr_s:"",
+                   testNbr_e:"",
+                 },
  @@ -150,7 +150,7 @@ $w.Application = React.createClass({
           <b.Col xs={1} style={{textAlign: "right"}}>testDate
            </b.Col>
@@ -113,4 +117,9 @@ Diffをとると、下記の通り6行の修正のみです。
                defaultValue={this.state.testtable_search.testNbr} onChange={$w.handleChange} />
            </b.Col>
 ```
+`$w.tableColW={c1:50,c2:90,c3:120,c4:50,c5:50,c6:50}`の修正は、一覧表示幅の最適化。  
+`testDate:"=",`の修正は、検索が文字列でないので、Defaultを「先頭」から「=」に修正。  
+`options={$c.numberOption}`の修正は、検索が文字列でないので、Dropdownリストの表示内容の修正。  
+検索がすべて文字列であれば、一覧表示幅の最適化のみの修正一行だけです。  
+
 勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
