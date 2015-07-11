@@ -46,11 +46,12 @@ DB欄で「PostgreSQL」を選び、Database「dftest」,Table「testTable」を
 ALL ITEMがデータベースのテーブル定義のすべての項目。  
 SELECT ITEMが上記から共通更新項目とdelFlagを抜いたものになります。  
 通常は、SELECT ITEMが画面表示に必要十分と思いますが、必要により、Editorで画面表示項目を編集する事が出来ます。  
-また自動生成の検索項目もここで選ぶと楽になります。  
+また自動生成の検索項目もここで選ぶと楽になります。
+##jsxファイルの自動生成##  
 メニュー画面で、「自動生成」を押すと下記画面が開きます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem1.jpg)
 先ず検索ボタンを押します、検索条件に従い Templateが検索されDropdown Listに設定されます。  
-ここでは、標準のFrontend自動生成ですので、「jsxcrud1」を選びます。
+ここでは、標準のjsx自動生成ですので、「jsxcrud1」を選びます。
 Parameter欄に、入力が必要なParameterが表示されます。  
 DB欄で「PostgreSQL」を選び、Database「dftest」,Table「testTable」を選びます。  
 P1に、testtableと入力します。 これが画面表示 URL Pathになります。 Ajaxも同じです。  
@@ -59,8 +60,8 @@ L1に検索項目のリストを入力します。ここでは、「:testId:test
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem2.jpg)
 「実行」ボタンを押しますと、自動生成されたものが、実行結果に表示されます。
 ![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool-tem3.jpg)
-[自動生成されたtesttablejsx.js](https://gist.github.com/mikeshimura/6d57c272c359e25819f7)
-これを修正した[出来上がりtesttablejsx.js](https://gist.github.com/mikeshimura/c6b1d351600d15377889)
+[自動生成されたtesttablejsx.js](https://gist.github.com/mikeshimura/6d57c272c359e25819f7)  
+これを修正した[出来上がりtesttablejsx.js](https://gist.github.com/mikeshimura/c6b1d351600d15377889)  
 Diffをとると、下記の通り9行の修正のみです。  
 ```Diff
 @@ -4,7 +4,7 @@
@@ -140,3 +141,12 @@ Diffをとると、下記の通り9行の修正のみです。
 検索がすべて文字列であれば、一覧表示幅の最適化と入力不可項目の設定の３行だけです。  
 
 勿論、種々の追加機能が必要な場合は、これをベースに修正していく事になります。
+##coffeeファイルの自動生成##
+次に標準のFrontend自動生成ですので、「coffeecrud1」を選びます。
+Parameter欄に、入力が必要なParameterが表示されます。  
+DB欄からTableは、そのまま変更なしです。  
+P1、L1もそのままでOKです。  
+実行を押すと、coffee ファイルが自動生成されます。  
+[自動生成されたtesttable.coffee](https://gist.github.com/mikeshimura/ece991b841eee752a12a)  
+こちらは、全く修正が不要です。  
+
