@@ -73,5 +73,5 @@ $W_getdbs_SUCCESSの実装は。
 これで、state.page.dbsに取得したデータが設定されます。
 下記の様に使用出来ます。
 ```Jsx
-          <$c.SelectOption options={this.state.page.dbs} style={{height:24,  fontSize:12}}
+          <$c.SelectOption options={this.state.page.dbs}
 ```
