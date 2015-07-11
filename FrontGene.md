@@ -20,3 +20,14 @@ CREATE TABLE test_table
   CONSTRAINT test_table_test_id_del_flag_key UNIQUE (test_id, del_flag)
 )
 ```
+作成後、DBFluteのプログラム自動生成機能でtest_table関連の設定を追加します。
+コマンドプロンプトで、Goの場合は、dbflute_godbfexam, Javaの場合は、dbflute_postgresフォルダを開ます。  
+jdbc.bat を実行すると、データベースの最新定義が取り込まれます。  
+generate.batを実行すると、プログラムの自動生成が行われます。  
+doc.bat を実行するとoutput フォルダに、データベースの内容とHistoryがHTMLで作成されます。  
+
+これで、データベースの最新定義がschemaフォルダのproject-schema-postgresql.xmlに生成されました。
+それでは、http://df-tool.herokuapp.com/　にAccessして下さい。  
+下記画面が開ます。
+
+![](https://github.com/mikeshimura/dfwebfwdoc/wiki/img/df-tool1.jpg)
